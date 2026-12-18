@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 F1 Driver Analytics Platform | 車手數據分析平台</title>
+  <meta name="description" content="2026 Formula 1 賽季車手數據分析平台：賽季積分榜、車手資料庫、個人表現趨勢、雙車手比較與 AI 數據分析。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Titillium+Web:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#home" class="brand" data-route="home">
+          <span class="brand-badge">F1</span>
+          <div class="brand-text">
+            <span class="brand-title">2026 DRIVER ANALYTICS</span>
+            <span class="brand-sub">帶你認識 F1</span>
+          </div>
+        </a>
+
+        <nav class="main-nav" aria-label="主導覽列">
+          <button class="nav-btn active" data-nav="home">
+            <span class="nav-dot"></span>Home 概況
+          </button>
+          <button class="nav-btn" data-nav="teams">
+            <span class="nav-dot"></span>Teams 車隊介紹
+          </button>
+          <button class="nav-btn" data-nav="drivers">
+            <span class="nav-dot"></span>Drivers 車手庫
+          </button>
+          <button class="nav-btn" data-nav="profile">
+            <span class="nav-dot"></span>Driver Profile 數據
+          </button>
+          <button class="nav-btn" data-nav="compare">
+            <span class="nav-dot"></span>Compare 比較
+          </button>
+          <button class="nav-btn nav-btn-ai" data-nav="ai-analyst">
+            <span class="nav-dot"></span>AI Analyst <span class="phase-tag">問答</span>
+          </button>
+        </nav>
+
+        <div class="topbar-status">
+          <div id="dataSourceBadge" class="status-pill status-loading" title="資料來源狀態">
+            <span class="pulse-dot"></span>
+            <span id="dataSourceText">載入中...</span>
+          </div>
+          <button id="refreshDataBtn" class="icon-btn" title="從 Jolpica F1 API 重新抓取最新 2026 賽事資料">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+            <span>更新資料</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Season Info Banner -->
+    <div class="season-strip">
+      <div class="season-strip-inner">
+        <div class="season-meta">
+          <span class="season-pill">2026 FIA FORMULA 1 WORLD CHAMPIONSHIP</span>
+          <span id="seasonRoundLabel" class="season-round">目前資料更新至：卡達站 (Qatar GP) · 尚餘阿布達比最終站</span>
+        </div>
+        <div class="source-links">
+          <span>參考來源：</span>
+          <a href="https://api.jolpi.ca/docs/" target="_blank" rel="noopener noreferrer">Jolpica F1 API</a>
+          <span>·</span>
+          <a href="https://www.formula1.com/en/results/2026/drivers" target="_blank" rel="noopener noreferrer">Formula1.com</a>
+          <span>·</span>
+          <a href="https://www.fia.com/events/fia-formula-one-world-championship/season-2026/2026-classifications" target="_blank" rel="noopener noreferrer">FIA 2026</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Dynamic View Container -->
+    <main id="appMain" class="main-content">
+      <div id="loadingOverlay" class="loading-state">
+        <div class="spinner"></div>
+        <p>正在同步 2026 F1 賽事與車手數據...</p>
+      </div>
+      <div id="viewRoot" class="view-root hidden"></div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <p>2026 F1 Driver Analytics Platform · Frontend: HTML/CSS/JS · Charts: Chart.js · Data: Jolpica F1 API</p>
+        <p class="footer-note">支援離線快照自動備援（卡達站後數據），阿布達比站結束後點擊右上角「更新資料」即可同步最終賽季成績。</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- App Scripts (ordered, works via both http:// and file://) -->
+  <script src="js/team-meta.js" defer></script>
+  <script src="js/fallback-data.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/views/home.js" defer></script>
+  <script src="js/views/teams.js" defer></script>
+  <script src="js/views/drivers.js" defer></script>
+  <script src="js/views/profile.js" defer></script>
+  <script src="js/views/compare.js" defer></script>
+  <script src="js/views/ai-analyst.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
